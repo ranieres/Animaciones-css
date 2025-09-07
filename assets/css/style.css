@@ -1,0 +1,234 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  display: grid;
+  grid-template-areas:
+    "header main"
+    "footer main ";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: 100dvh;
+  background: #f6f7fb;
+}
+
+header {
+  grid-area: header;
+  padding: 0;
+  height: 100%;   
+}
+
+/* Sidebar lateral en desktop */
+.sidebar {
+  background-color: #E8C6C6;
+  width: 100%;
+  height: 100%; 
+  grid-area: header; /* se adapta al layout de grid existente */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+    padding: 1rem;
+  gap: 1.5rem; /* separación entre logo y lista */
+  
+}
+
+/* Evitar que el collapse se estire y mande el ul al centro */
+.sidebar .collapse.navbar-collapse {
+  flex-grow: 0 !important; /* que no crezca */
+  align-self: flex-start;  /* que se quede arriba */
+  width: 100%;
+}
+
+
+
+footer {
+  grid-area: footer;
+  text-align: center;
+  background-color: #C0C0C0;
+  color:  #5C465E;
+  padding: 16px 0;
+  display: grid;
+  place-items: center;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+.titulo {
+  display: flex;
+  flex-direction: row; 
+  align-items: center; 
+  gap: 5px; 
+}
+
+.titulo img {
+  width: 50px;
+  height: 50px;
+}
+
+main {
+  grid-area: main;
+  display: grid;
+  gap: 20px;
+  grid-template-areas:
+    "filtro"
+    "cards";
+  padding: 20px;
+  width: 100%;
+  background-color: white;
+}
+
+.filtro {
+  grid-area: filtro;
+  background: #C0C0C0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #5C465E;
+}
+
+.selector {
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  color: #5C465E;
+}
+
+
+.card-content {
+  grid-area: cards;
+  display: flex;
+  flex-direction: column;  
+  gap: 40px;
+
+}
+
+.card-content section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 20px;
+}
+
+.card-content section h3 {
+  grid-column: 1 / -1; /* hace que el h3 abarque las 3 columnas */
+  margin-bottom: 10px; 
+  color: #5C465E;
+}
+
+.card {
+  background: #fff;
+  color: #5C465E;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  padding: 20px;
+  text-align: center;
+}
+
+.card img {
+  width: 90%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s ease; /* Añade la transición para que el cambio sea suave */
+  cursor: pointer; /* Cambia el cursor a una mano para indicar interactividad */
+}
+
+.card img:hover {
+  transform: scale(1.2); /* Agranda la imagen un 20% cuando el cursor está sobre ella */
+
+}
+
+.card-button {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #E8C6C6;
+  color:  #2E2E2E;
+  cursor: pointer;
+   transition: background-color 0.3s ease-out;
+}
+
+.card-button:hover {
+  background-color: #5C465E;
+  color: white;
+}
+
+
+.contenedor-cuadros {
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  grid-column: 1 / -1; 
+}
+
+.cuadro {
+  width: 35px; 
+  height: 35px; 
+  color: #0c0f57;
+  border: 1px solid #ccc; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  font-size: 15px; 
+}
+
+/* Mobile < 576px > */
+@media (max-width: 575.98px) {
+  .card-content section {
+    display: grid;
+    grid-template-columns: 1fr; /* Solo 1 columna en móvil */
+  }
+
+  /* Ocultar todas las cards excepto la primera de cada sección */
+  .card-content section .card:nth-child(n+3) {
+    display: none;
+  }
+
+  body {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+   .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;      /* links en fila si quieres */
+    align-items: center;
+    justify-content: space-between;
+  }
+
+}
+
+/* ====== Desktop >= 576px -> mostrar TODAS en 4 columnas x 2 filas ====== */
+@media (min-width: 576px) {
+  main {
+    grid-template-areas:
+      "filtro filtro"
+      "cards   cards";
+  }
+
+  .card-content {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  
+
+  
+
+}
